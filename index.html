@@ -197,8 +197,8 @@
   .method{background:var(--night-2);color:#fff;padding:110px 0;border-top:1px solid rgba(255,255,255,.08)}
   .method .head p{color:#9aa2b6}
   .method{padding:64px 0 !important}
-  .method .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px 56px;align-items:start}
-  .method .head{grid-row:span 2;flex-direction:column;align-items:start;margin:0;gap:14px}
+  .method .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+  .method .head{flex-direction:row;align-items:end;margin:0;gap:14px}
   .method .head h2{font-size:clamp(30px,3vw,42px)}
   .method .head p{font-size:15px;line-height:1.5}
   .method .timebar{margin:0;height:34px}
@@ -207,15 +207,18 @@
   .method .step + .step{padding-left:16px}
   .method .step h4{font-size:15px;margin:6px 0 6px}
   .method .step p{font-size:13.5px;line-height:1.45}
-  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;border-top:1px solid rgba(255,255,255,.14)}
+  .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;counter-reset:s;border-top:1px solid rgba(255,255,255,.14)}
   .step{padding:30px 26px 10px 0;position:relative}
   .step + .step{padding-left:26px;border-left:1px solid rgba(255,255,255,.14)}
   .step .sp{font-family:var(--display);font-weight:800;font-size:14px;color:var(--accent)}
   .step.build h4{color:var(--accent)}
-  .timebar{display:flex;gap:6px;margin:0 0 34px;height:44px}
+  .timebar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 34px;height:44px}
+  .method .timebar{margin-bottom:-6px}
   .timebar div{border-radius:8px;display:flex;align-items:center;padding:0 16px;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden}
-  .tb-prep{flex:1;background:rgba(255,255,255,.08);color:#c9cedb}
-  .tb-build{flex:0 0 auto;background:var(--accent);color:#fff}
+  .tb-prep{grid-column:span 5;background:rgba(255,255,255,.08);color:#c9cedb}
+  .tb-check{background:rgba(255,255,255,.18);color:#fff}
+  .step.check h4{color:#fff}
+  .tb-build{background:var(--accent);color:#fff}
   @media (max-width:900px){.timebar div{padding:0 10px;font-size:11px}}
   .step h4{font-family:var(--display);font-weight:800;font-size:19px;margin:14px 0 10px;text-transform:uppercase;letter-spacing:-.2px}
   .step p{color:#aab1c4;font-size:15.5px}
@@ -291,6 +294,7 @@
   }
   @media (max-width:900px){
     .method .wrap{grid-template-columns:1fr}
+    .method .timebar{display:none}
     .method .head{grid-row:auto}
     .method .steps{grid-template-columns:1fr}
     .method .step,.method .step + .step{padding:14px 0 4px;border-left:0;border-top:1px solid rgba(255,255,255,.1)}
@@ -359,19 +363,21 @@
 <section class="method" id="method">
   <div class="wrap">
     <div class="head rv">
-      <h2>How<br>I work</h2>
-      <p>I moved the effort from production to preparation. Most of my time goes into organizing what our experts know. Once the knowledge is ready, AI can build a course or a film in about a day, and the same base can serve the next format too.</p>
+      <h2>How I work</h2>
     </div>
     <div class="timebar rv" aria-hidden="true">
       <div class="tb-prep"><span>Preparing the knowledge</span></div>
       <div class="tb-build"><span>Build</span></div>
+      <div class="tb-check"><span>Check</span></div>
     </div>
     <div class="steps rv">
-      <div class="step"><span class="sp">01</span><h4>Gather</h4><p>I start from our own experts: 2D plans, recordings, decks and site documents. They stay the source.</p></div>
-      <div class="step"><span class="sp">02</span><h4>Tag &amp; connect</h4><p>I label every piece and link what belongs together, so a plan, its explanation and its procedure sit side by side.</p></div>
-      <div class="step"><span class="sp">03</span><h4>Define the goal</h4><p>What the learner should be able to do at the end, and what counts as success.</p></div>
-      <div class="step"><span class="sp">04</span><h4>Break it down</h4><p>I put it into words: what matters, and to whom. A project manager and a foreman need different things.</p></div>
-      <div class="step build"><span class="sp">05</span><h4>Build with AI</h4><p>A course, a film or a simulation, built from knowledge that is already organized.</p></div>
+      <div class="step"><span class="sp">01</span><h4>Start from the goal</h4><p>What people should do differently in the field, and how we will know.</p></div>
+      <div class="step"><span class="sp">02</span><h4>Gather with the expert</h4><p>Plans, diagrams, recordings and decks. I guide the expert on what to bring, and ask what new people get wrong.</p></div>
+      <div class="step"><span class="sp">03</span><h4>Tag &amp; connect</h4><p>One knowledge base: every piece labelled and linked, in our own terms, marked as checked or not yet.</p></div>
+      <div class="step"><span class="sp">04</span><h4>Break it down</h4><p>What matters, and to whom. A project manager and a foreman need different things.</p></div>
+      <div class="step"><span class="sp">05</span><h4>Choose the format</h4><p>A simulation for what can't be seen, a tool for a procedure, a film for the story, a classroom for judgment.</p></div>
+      <div class="step build"><span class="sp">06</span><h4>Build with AI</h4><p>Quick drafts and versions. I keep the script and decide what goes in.</p></div>
+      <div class="step check"><span class="sp">07</span><h4>Check with the expert</h4><p>The expert reviews and signs off, then a small pilot with real employees.</p></div>
     </div>
   </div>
 </section>
