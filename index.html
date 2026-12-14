@@ -38,6 +38,11 @@
   .index a.on::after{content:"✦";position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);font-size:9px;color:var(--accent)}
   .nav-cv{font-size:13px;font-weight:700;color:var(--night);background:#fff;text-decoration:none;padding:8px 14px;border-radius:30px;white-space:nowrap}
   .nav-cv:hover{background:var(--accent);color:#fff}
+  .nav-r{display:flex;gap:8px;align-items:center}
+  .nav-vid{font-size:13px;font-weight:700;color:#fff;background:var(--accent);text-decoration:none;padding:8px 14px;border-radius:30px;white-space:nowrap}
+  .nav-vid:hover{background:#fff;color:var(--night)}
+  .hbtn.video{background:var(--accent);border-color:var(--accent)}
+  .hbtn.video:hover{background:#fff;border-color:#fff;color:var(--night)}
 
   /* ---------- hero ---------- */
   .hero{background:var(--night);color:#fff;min-height:100vh;min-height:100svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:110px 0 70px}
@@ -260,6 +265,13 @@
     .hero .lede{font-size:17px;margin-top:20px}
     .pair{grid-template-columns:1fr 1fr;gap:10px}
     .pair .film{grid-column:span 2}
+    .nav-cv .lg{display:none}
+    .mark{font-size:12px;letter-spacing:-.2px}
+    .mark .spark{margin-left:2px}
+    .nav .wrap{gap:8px}
+    .nav-r{gap:6px}
+    .nav-vid,.nav-cv{padding:7px 10px;font-size:12px}
+    .cta .lg{display:none}
     .cta{gap:8px;margin-top:28px}
     .cta{flex-wrap:nowrap}
     .hbtn{padding:11px 12px;font-size:13px;white-space:nowrap}
@@ -337,7 +349,10 @@
       <li><a href="#films">Events &amp; films</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="nav-cv" href="assets/Michal-Nili-Mor-Haim-CV.pdf" download>Download CV</a>
+    <div class="nav-r">
+      <a class="nav-vid" href="videos.html">▶ Video work</a>
+      <a class="nav-cv" href="assets/Michal-Nili-Mor-Haim-CV.pdf" download><span class="lg">Download </span>CV</a>
+    </div>
   </div>
 </nav>
 
@@ -355,8 +370,8 @@
       </div>
       <div class="cta">
         <a class="hbtn primary" href="#works">See the work</a>
-        <a class="hbtn" href="assets/Michal-Nili-Mor-Haim-CV.pdf" download>Download CV</a>
-        <a class="hbtn" href="https://www.linkedin.com/in/michal-mor-haim-8106b6214/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="hbtn video" href="videos.html">▶ Video work</a>
+        <a class="hbtn" href="assets/Michal-Nili-Mor-Haim-CV.pdf" download><span class="lg">Download </span>CV</a>
       </div>
     </div>
     <div class="glass" id="glass" aria-hidden="true"></div>

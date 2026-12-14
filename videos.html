@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Video work · Michal Nili Mor Haim</title>
+<meta name="description" content="Films, animations and simulations by Michal Nili Mor Haim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0f1424; --night-2:#171d33; --card:#1c2340;
+    --accent:#ff4a3d; --soft:#aab1c4;
+    --display:"Archivo","Avenir Next",system-ui,sans-serif;
+    --text:"DM Sans","Avenir Next",system-ui,sans-serif;
+    --wrap:min(1180px, 100% - 48px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--text);background:var(--night);color:#fff;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img,video{display:block;max-width:100%}
+  .wrap{width:var(--wrap);margin-inline:auto}
+  .spark{color:var(--accent)}
+
+  .nav{position:sticky;top:0;z-index:20;background:rgba(15,20,36,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+  .mark{font-family:var(--display);font-weight:900;font-size:15px;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+  .nav-r{display:flex;gap:8px}
+  .pill{font-size:13px;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:30px;white-space:nowrap;border:2px solid rgba(255,255,255,.3)}
+  .pill.solid{background:#fff;color:var(--night);border-color:#fff}
+  .pill:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .top{padding:64px 0 30px}
+  .top h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(40px,6vw,80px);line-height:.95;letter-spacing:-1px}
+  .top p{margin-top:18px;max-width:560px;color:var(--soft);font-size:18px}
+
+  .feature{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:center;padding:30px 0 20px}
+  .feature .txt .meta{margin-bottom:10px}
+  .feature h2{font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,34px);line-height:1.1}
+  .feature p{color:var(--soft);margin-top:10px}
+
+  section{padding:34px 0 14px}
+  .sec-t{display:flex;align-items:baseline;gap:14px;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;margin-bottom:22px}
+  .sec-t h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:20px;letter-spacing:.2px}
+  .sec-t span{color:var(--soft);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}
+  .grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+  .clip{all:unset;cursor:pointer;display:block}
+  .frame{position:relative;border-radius:12px;overflow:hidden;background:#0b0f1c;aspect-ratio:16/9;box-shadow:0 18px 40px -24px rgba(0,0,0,.8)}
+  .frame img,.frame video{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .clip:hover .frame img,.clip:hover .frame video{transform:scale(1.03)}
+  .frame.tall{aspect-ratio:9/16;max-height:420px;margin-inline:auto}
+  .play{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--night);display:grid;place-items:center;font-size:15px;padding-left:3px;transition:background .25s,color .25s}
+  .clip:hover .play,.clip:focus-visible .play{background:var(--accent);color:#fff}
+  .clip:focus-visible .frame{outline:3px solid var(--accent);outline-offset:3px}
+  .dur{position:absolute;left:10px;top:10px;background:rgba(15,20,36,.8);font-size:12px;font-weight:700;padding:3px 8px;border-radius:20px}
+  .meta{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--accent)}
+  .clip .meta{margin-top:12px}
+  .clip h4{font-family:var(--display);font-weight:800;font-size:17px;margin-top:5px;line-height:1.2}
+  .clip p{color:var(--soft);font-size:14.5px;margin-top:4px}
+
+  .foot{padding:50px 0 40px;margin-top:30px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+
+  dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;margin:auto}
+  dialog::backdrop{background:rgba(5,8,16,.88);backdrop-filter:blur(4px)}
+  dialog video{width:100%;max-height:82vh;border-radius:10px;background:#000;object-fit:contain}
+  .dlg-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;margin-bottom:10px}
+  .dlg-bar b{font-family:var(--display);font-size:18px}
+  .x{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--night);display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}
+  .x:focus-visible{outline:3px solid var(--accent)}
+
+  @media (max-width:900px){
+    .feature{grid-template-columns:1fr;gap:16px}
+    .grid,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+    .clip h4{font-size:15px}
+    .clip p{font-size:13px}
+    .play{width:36px;height:36px;font-size:12px;right:8px;bottom:8px}
+  }
+  @media (max-width:560px){
+    .mark{font-size:13px}
+    .pill{padding:7px 11px;font-size:12px}
+    .grid{grid-template-columns:1fr}
+    .top{padding:40px 0 16px}
+    .top p{font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){.frame img,.frame video{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="mark" href="index.html">Michal Nili Mor Haim<span class="spark">✦</span></a>
+    <div class="nav-r">
+      <a class="pill" href="index.html">Portfolio</a>
+      <a class="pill solid" href="assets/Michal-Nili-Mor-Haim-CV.pdf" download>CV</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="top">
+    <h1>Video<br>work<span class="spark">✦</span></h1>
+    <p>Films, animations and simulations I produced for learning, system launches and events.</p>
+  </header>
+
+  <section>
+    <div class="sec-t"><h3>Explainers &amp; training</h3><span>Roles, systems and procedures</span></div>
+    <div class="grid">
+      <button class="clip" data-src="assets/video/content-construction-story.mp4" data-title="A whole role in two minutes">
+        <div class="frame"><img src="assets/img/poster-content-construction-story.webp" alt="Site logistics manager film" loading="lazy"><span class="dur">1:53</span><span class="play">▶</span></div>
+        <div class="meta">Learning film</div>
+        <h4>A whole role in two minutes</h4>
+        <p>The site logistics manager, told as a story.</p>
+      </button>
+      <button class="clip" data-src="assets/new/loop-launch.mp4" data-title="LOOP: launch film">
+        <div class="frame"><img src="assets/new/loop-launch-poster.jpg" alt="LOOP launch film" loading="lazy"><span class="dur">1:01</span><span class="play">▶</span></div>
+        <div class="meta">Launch film</div>
+        <h4>LOOP: a new dashboard</h4>
+        <p>A launch and training film for project managers, with AI narration.</p>
+      </button>
+      <button class="clip" data-src="assets/video/system-residents-portal.mp4" data-title="Residents' portal, explained">
+        <div class="frame"><img src="assets/img/poster-system-residents-portal.webp" alt="Residents' portal film" loading="lazy"><span class="dur">2:00</span><span class="play">▶</span></div>
+        <div class="meta">System walkthrough</div>
+        <h4>Residents' portal, explained</h4>
+        <p>A guided tour for apartment buyers: documents, status and plans.</p>
+      </button>
+      <button class="clip" data-src="assets/video/learning-wet-room.mp4" data-title="Waterproofing a wet room">
+        <div class="frame"><img src="assets/img/poster-learning-wet-room.webp" alt="Waterproofing training film" loading="lazy"><span class="dur">4:45</span><span class="play">▶</span></div>
+        <div class="meta">Training film</div>
+        <h4>Waterproofing a wet room</h4>
+        <p>The full procedure, in chapters.</p>
+      </button>
+      <button class="clip" data-src="assets/video/simulation-construction.mp4" data-title="Building, stage by stage">
+        <div class="frame"><img src="assets/img/poster-simulation-construction.webp" alt="Construction simulation" loading="lazy"><span class="dur">1:40</span><span class="play">▶</span></div>
+        <div class="meta">Interactive simulation</div>
+        <h4>Building, stage by stage</h4>
+        <p>A timeline, a 360° walkthrough, a wall you can open.</p>
+      </button>
+      <button class="clip" data-src="assets/new/vplans-field.mp4" data-title="Logging a defect from the field">
+        <div class="frame"><img src="assets/new/vplans-field.jpg" alt="System task video" loading="lazy"><span class="dur">0:29</span><span class="play">▶</span></div>
+        <div class="meta">Task video</div>
+        <h4>Logging a defect from the field</h4>
+        <p>One of 14 short videos in a system onboarding course.</p>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-t"><h3>3D animation</h3><span>Building systems, made visible</span></div>
+    <div class="grid">
+      <button class="clip" data-src="assets/new/facade-3d.mp4" data-title="Single skin vs. double skin">
+        <div class="frame"><img src="assets/new/facade-3d.jpg" alt="3D facade animation" loading="lazy"><span class="dur">0:36</span><span class="play">▶</span></div>
+        <div class="meta">3D animation</div>
+        <h4>Single skin vs. double skin</h4>
+        <p>Curtain wall systems, explained in 3D.</p>
+      </button>
+      <button class="clip" data-src="assets/new/el-sim-supply.mp4" data-title="From the grid into the building">
+        <div class="frame"><video muted loop playsinline preload="none" data-auto poster="assets/new/el-sim-supply.jpg" src="assets/new/el-sim-supply.mp4"></video><span class="dur">0:13</span><span class="play">▶</span></div>
+        <div class="meta">3D simulation</div>
+        <h4>From the grid into the building</h4>
+        <p>Electricity in a building.</p>
+      </button>
+      <button class="clip" data-src="assets/new/el-sim-voltage.mp4" data-title="Stepping down the voltage">
+        <div class="frame"><video muted loop playsinline preload="none" data-auto poster="assets/new/el-sim-voltage.jpg" src="assets/new/el-sim-voltage.mp4"></video><span class="dur">0:11</span><span class="play">▶</span></div>
+        <div class="meta">3D simulation</div>
+        <h4>Stepping down the voltage</h4>
+        <p>Electricity in a building.</p>
+      </button>
+      <button class="clip" data-src="assets/new/el-sim-room.mp4" data-title="Inside the electrical room">
+        <div class="frame"><video muted loop playsinline preload="none" data-auto poster="assets/new/el-sim-room.jpg" src="assets/new/el-sim-room.mp4"></video><span class="dur">0:13</span><span class="play">▶</span></div>
+        <div class="meta">3D simulation</div>
+        <h4>Inside the electrical room</h4>
+        <p>Electricity in a building.</p>
+      </button>
+      <button class="clip" data-src="assets/new/el-sim-shafts.mp4" data-title="Rising through the shafts">
+        <div class="frame"><video muted loop playsinline preload="none" data-auto poster="assets/new/el-sim-shafts.jpg" src="assets/new/el-sim-shafts.mp4"></video><span class="dur">0:10</span><span class="play">▶</span></div>
+        <div class="meta">3D simulation</div>
+        <h4>Rising through the shafts</h4>
+        <p>Electricity in a building.</p>
+      </button>
+      <button class="clip" data-src="assets/new/el-sim-lightning.mp4" data-title="Grounding the building">
+        <div class="frame"><video muted loop playsinline preload="none" data-auto poster="assets/new/el-sim-lightning.jpg" src="assets/new/el-sim-lightning.mp4"></video><span class="dur">0:12</span><span class="play">▶</span></div>
+        <div class="meta">3D simulation</div>
+        <h4>Grounding the building</h4>
+        <p>Electricity in a building.</p>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-t"><h3>Events</h3><span>Openers and venue films</span></div>
+    <div class="grid">
+      <button class="clip" data-src="assets/video/matpsim-opener.mp4" data-title="Climbing High: opener">
+        <div class="frame"><img src="assets/img/poster-matpsim-opener.webp" alt="Conference opener" loading="lazy"><span class="dur">0:24</span><span class="play">▶</span></div>
+        <div class="meta">Conference opener</div>
+        <h4>Climbing High</h4>
+        <p>The opening film of a site managers conference.</p>
+      </button>
+      <button class="clip" data-src="assets/video/matpsim-event.mp4" data-title="Climbing High: the venue" data-tall>
+        <div class="frame"><img src="assets/img/poster-matpsim-event.webp" alt="Conference venue film" loading="lazy" style="object-position:center 40%"><span class="dur">0:18</span><span class="play">▶</span></div>
+        <div class="meta">Venue film · vertical</div>
+        <h4>Climbing High: the venue</h4>
+        <p>The designed space, in a short vertical film.</p>
+      </button>
+      <button class="clip" data-src="assets/video/ashted-motion.mp4" data-title="AshTED: opener">
+        <div class="frame"><img src="assets/img/poster-ashted-motion.webp" alt="AshTED opener" loading="lazy"><span class="dur">0:06</span><span class="play">▶</span></div>
+        <div class="meta">Event ident</div>
+        <h4>AshTED</h4>
+        <p>The motion ident of an employee storytelling event.</p>
+      </button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 Michal Nili Mor Haim</span>
+    <a class="pill" href="index.html">← Back to the portfolio</a>
+  </footer>
+</main>
+
+<dialog id="player" aria-label="Video player">
+  <div class="dlg-bar"><b id="ptitle"></b><button class="x" id="pclose" aria-label="Close">×</button></div>
+  <video id="pvideo" controls playsinline></video>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('player'), v = document.getElementById('pvideo'), t = document.getElementById('ptitle');
+  document.querySelectorAll('.clip').forEach(b => b.addEventListener('click', () => {
+    t.textContent = b.dataset.title || '';
+    v.src = b.dataset.src;
+    dlg.showModal();
+    v.play().catch(() => {});
+  }));
+  const close = () => { v.pause(); v.removeAttribute('src'); v.load(); dlg.close(); };
+  document.getElementById('pclose').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+
+  // previews of the short 3D loops play while on screen
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const el = e.target;
+      if (e.isIntersecting) { el.preload = 'auto'; el.play().catch(() => {}); } else el.pause();
+    }), { threshold: .3 });
+    document.querySelectorAll('video[data-auto]').forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>
