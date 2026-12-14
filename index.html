@@ -1,322 +1,649 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Michal Nili Mor Haim</title>
-<meta name="description" content="Michal Nili Mor Haim. Learning design and events.">
-<meta property="og:title" content="Michal Nili Mor Haim">
-<meta property="og:description" content="Designing how people learn, and the experiences they learn through.">
-<meta property="og:image" content="https://michalmorhaim.github.io/portfolio/assets/img/ashted-welcome.webp">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Michal Nili Mor Haim · Learning, OD & AI</title>
+<meta name="description" content="Learning and organizational development, built with AI. Selected work by Michal Nili Mor Haim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f6f3ee;
-    --bg-2: #ebe6dd;
-    --ink: #1c1a17;
-    --ink-2: #4a463f;
-    --muted: #7d776d;
-    --line: #d8d2c6;
-    --accent: #b5452c;
-    --card: #ffffff;
-    --max: 1180px;
+  :root{
+    --night:#0f1424; --night-2:#171d33; --paper:#f6f4f0; --white:#fff;
+    --ink:#161a24; --ink-soft:#5d6372; --line:#dedbd4;
+    --accent:#ff4a3d; --accent-soft:#ffe3df;
+    --display:"Archivo","Avenir Next",system-ui,sans-serif;
+    --text:"DM Sans","Avenir Next",system-ui,sans-serif;
+    --wrap:min(1180px, 100% - 48px);
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141311; --bg-2: #1c1a17; --ink: #f1ece3; --ink-2: #c9c2b5; --muted: #8f887c;
-      --line: #2e2b26; --accent: #e06a4b; --card: #1f1d19;
-    }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--text);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img,video{display:block;max-width:100%}
+  .wrap{width:var(--wrap);margin-inline:auto}
+  .spark{display:inline-block;color:var(--accent)}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+  .nav.solid{background:rgba(15,20,36,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+  .mark{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:.2px;color:#fff;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+  .mark .spark{margin-left:4px}
+  .index{display:flex;gap:22px;list-style:none;font-size:13.5px;font-weight:500}
+  .index a{color:#c9cedb;text-decoration:none;position:relative;padding:4px 0}
+  .index a:hover,.index a.on{color:#fff}
+  .index a.on::after{content:"✦";position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);font-size:9px;color:var(--accent)}
+  .nav-cv{font-size:13px;font-weight:700;color:var(--night);background:#fff;text-decoration:none;padding:8px 14px;border-radius:30px;white-space:nowrap}
+  .nav-cv:hover{background:var(--accent);color:#fff}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--night);color:#fff;min-height:100vh;min-height:100svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:110px 0 70px}
+  .hero::before{content:"";position:absolute;width:70vw;height:70vw;left:-20vw;top:-30vw;background:radial-gradient(closest-side,rgba(60,80,170,.35),transparent);pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(40px,5.1vw,74px);line-height:.96;letter-spacing:-1.2px}
+  .hero h1 .l2{color:var(--accent)}
+  .hero h1 .tiny{display:inline-block;font-size:.42em;vertical-align:top;margin-left:.15em;color:#fff}
+  .hero .lede{margin-top:28px;max-width:520px;font-size:19px;color:#c9cedb}
+  .hero .lede strong{color:#fff;font-weight:700}
+  .facts{display:flex;flex-wrap:wrap;gap:24px 34px;margin-top:40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12);max-width:620px}
+  .fact b{display:block;font-family:var(--display);font-weight:800;font-size:28px;line-height:1;color:#fff;white-space:nowrap}
+  .fact span{font-size:13px;color:#9aa2b6}
+
+  .stack{position:relative;height:min(560px,62vh);perspective:1200px}
+  .stack figure{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 10px 20px -10px rgba(0,0,0,.5);background:#222;will-change:transform}
+  .stack figure img,.stack figure video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .stack figure video{object-position:center}
+  .stack .s1{width:48%;aspect-ratio:4/3;left:0;top:2%;--r:-6deg;--d:.5}
+  .stack .s2{width:66%;aspect-ratio:16/10;right:-2%;top:22%;--r:3deg;--d:1}
+  .stack .s3{width:58%;aspect-ratio:16/10;left:8%;bottom:0;--r:-2deg;--d:1.6;z-index:2}
+  .stack figure{transform:rotate(var(--r)) translate3d(calc(var(--mx,0)*var(--d)*14px),calc(var(--my,0)*var(--d)*10px + var(--sy,0)*var(--d)*-60px),0)}
+  .stack figcaption{position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:700;background:rgba(15,20,36,.85);color:#fff;padding:4px 9px;border-radius:20px;letter-spacing:.3px}
+
+  .glass{position:relative;height:min(600px,72vh)}
+  .glass canvas{position:absolute;inset:-8% -12%;width:124%!important;height:116%!important;opacity:0;transition:opacity 1.2s ease;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+  .glass.ready canvas{opacity:1}
+  .hero-badge{right:-10px;top:-30px;z-index:3;width:150px;height:150px}
+  .who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:22px;font-size:14px;letter-spacing:.6px;text-transform:uppercase}
+  .who b{font-family:var(--display);font-weight:900;color:#fff;font-size:15px}
+  .who span:last-child{color:var(--accent);font-weight:700}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .hbtn{font-weight:700;font-size:15px;text-decoration:none;color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:40px;padding:12px 20px;transition:background .25s,border-color .25s,color .25s}
+  .hbtn.primary{background:#fff;color:var(--night);border-color:#fff}
+  .hbtn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .badge{position:absolute;width:150px;height:150px;right:-10px;top:-46px;z-index:3}
+  .badge .ring{animation:spin 22s linear infinite;transform-origin:50% 50%}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- section heads ---------- */
+  .head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:56px}
+  .head h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.6vw,60px);line-height:.95;letter-spacing:-1px}
+  .head p{max-width:420px;color:var(--ink-soft)}
+
+  /* ---------- works ---------- */
+  .works{padding:120px 0 40px;position:relative}
+  .thread{position:absolute;left:max(12px, calc((100% - 1180px)/2 - 34px));top:0;width:24px;height:100%;pointer-events:none;overflow:visible}
+  .thread path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+  .knot{position:absolute;left:-28px;top:6px;font-size:18px;color:#d4d0c8;transition:color .4s,transform .4s}
+  .work.lit .knot{color:var(--accent);transform:scale(1.35) rotate(45deg)}
+
+  .work{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start;padding:70px 0;border-top:1px solid var(--line)}
+  .work:nth-of-type(even){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .work:nth-of-type(even) .info{order:2}
+  .work .kicker{font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-soft)}
+  .work .kicker em{font-style:normal;color:var(--accent)}
+  .work h3{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.1vw,42px);line-height:1.02;margin:10px 0 26px;letter-spacing:-.5px}
+  .label{display:grid;grid-template-columns:118px 1fr;gap:4px 18px;padding:13px 0;border-top:1px dashed var(--line)}
+  .label dt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-soft);padding-top:3px}
+  .label dd{font-size:16px}
+  .label.bridge dt{color:var(--accent)}
+  .built{list-style:none}
+  .built li{position:relative;padding-left:18px;margin-bottom:3px}
+  .built li::before{content:"✦";position:absolute;left:0;top:1px;font-size:10px;color:var(--accent)}
+  .tools{font-size:14px;color:var(--ink-soft)}
+
+  .media{display:grid;gap:14px}
+  .media .frame{border-radius:14px;overflow:hidden;background:#e7e4de;box-shadow:0 20px 40px -24px rgba(15,20,36,.45);position:relative}
+  .media .frame video,.media .frame img{width:100%;height:100%;object-fit:cover}
+  .media video[controls] + .cap{top:12px;bottom:auto}
+  .media .cap{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:700;background:rgba(15,20,36,.82);color:#fff;padding:4px 10px;border-radius:20px}
+  .row{display:grid;gap:14px}
+  .row.c2{grid-template-columns:1fr 1fr}
+  .row.c4{grid-template-columns:repeat(4,1fr)}
+  .tall{aspect-ratio:9/16}
+  .wide{aspect-ratio:16/9}
+  .flyers .frame{aspect-ratio:9/19}
+  .flyers img{object-position:top}
+
+  .flow{font-size:15px;color:var(--ink-soft);margin-top:4px}
+  .flow b{color:var(--ink)}
+  .flow span{color:var(--accent);font-weight:700;margin:0 4px}
+  .pair{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;align-items:center}
+  .pair .film{aspect-ratio:16/9}
+  .pair video{object-fit:contain;background:#0f1424}
+  .pair .flyer img{height:auto;object-fit:contain}
+  .outputs .cap{font-size:10.5px;padding:3px 8px;left:8px;bottom:8px}
+  /* OD card */
+  .odcard{background:var(--night);color:#fff;border-radius:16px;padding:30px;box-shadow:0 24px 50px -26px rgba(15,20,36,.6)}
+  .od-nums{display:grid;grid-template-columns:1fr;gap:0}
+  .od-nums div{display:grid;grid-template-columns:140px 1fr;align-items:center;padding:18px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .od-nums div:first-child{border-top:0;padding-top:4px}
+  .od-nums div:last-child{padding-bottom:4px}
+  .od-nums b{display:block;font-family:var(--display);font-weight:900;font-size:58px;line-height:1;color:var(--accent)}
+  .od-nums span{display:block;font-size:17px;color:#aab1c4;line-height:1.35}
+  .od-t,.term-t,.more-t{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#9aa2b6;margin:22px 0 10px}
+  .od-flow ol{list-style:none}
+  .od-flow li{display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:15.5px}
+  .od-flow li:first-child{border-top:0}
+  .od-flow i{font-style:normal;font-family:var(--display);font-weight:800;color:var(--accent);font-size:13px;padding-top:2px}
+  .od-flow li:nth-child(3) span{color:#fff;font-weight:700}
+  .adopt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .ad-step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+  .ad-step i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:13px}
+  .ad-step b{display:block;font-family:var(--display);font-weight:800;font-size:20px;margin:10px 0 4px;text-transform:uppercase}
+  .ad-step span{font-size:14px;color:var(--ink-soft);line-height:1.4;display:block}
+  .term-t{margin-top:0}
+  .more{padding:60px 0 70px;border-top:1px solid var(--line)}
+  .more-t{color:var(--ink-soft);margin:0 0 22px}
+  .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .mini{display:grid;grid-template-columns:220px 1fr;gap:4px 20px;align-items:start}
+  .mini .frame{grid-row:span 3;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0f1424;box-shadow:0 20px 40px -24px rgba(15,20,36,.45)}
+  .mini video{width:100%;height:100%;object-fit:cover}
+  .mini .meta{font-size:11.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--accent);margin-top:2px}
+  .mini h4{font-family:var(--display);font-weight:800;font-size:18px;line-height:1.15}
+  .mini p{font-size:14px;color:var(--ink-soft);margin-top:4px}
+  .note{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:baseline;padding:34px 0;border-top:1px solid var(--line)}
+  .note .meta{font-size:11.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--accent)}
+  .note p{font-size:17px;max-width:720px}
+  @media (max-width:900px){.note{grid-template-columns:1fr;gap:8px}}
+  /* toolkit card */
+  .term{background:var(--night);color:#e6e9f2;border-radius:16px;padding:24px 28px 14px;font-size:15px;box-shadow:0 24px 50px -26px rgba(15,20,36,.6)}
+  .term .bar{display:flex;gap:7px;margin-bottom:22px}
+  .term .bar i{width:10px;height:10px;border-radius:50%;background:#2c3450}
+  .term .bar i:first-child{background:var(--accent)}
+  .skill{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,.08)}
+  .skill b{font-weight:700;font-size:15px;color:#fff}
+  .skill span{color:#aab1c4}
+
+  /* ---------- films & events ---------- */
+  .films{background:var(--white);padding:120px 0}
+  .reel{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .clip{text-decoration:none}
+  .clip .frame{border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#ddd;position:relative}
+  .clip img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .clip:hover img{transform:scale(1.04)}
+  .clip .play{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;color:var(--night)}
+  .clip h4{font-family:var(--display);font-weight:800;font-size:19px;margin-top:14px;line-height:1.15}
+  .clip p{font-size:14px;color:var(--ink-soft);margin-top:4px}
+  .clip .meta{font-size:11.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--accent);margin-top:12px}
+  .clip.big{grid-column:span 2}
+  .clip.big .frame{aspect-ratio:16/8.4}
+
+  .event{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:44px;align-items:center;padding:34px 0;border-top:1px solid var(--line)}
+  .head + .event{border-top:0;padding-top:0}
+  .ev-info .meta{font-size:11.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--accent)}
+  .ev-info h4{font-family:var(--display);font-weight:800;font-size:28px;line-height:1.08;margin:10px 0 12px;letter-spacing:-.3px}
+  .ev-info p{color:var(--ink-soft);font-size:16px}
+  .watch{display:inline-block;margin-top:18px;font-weight:700;font-size:14px;text-decoration:none;border:2px solid var(--night);border-radius:30px;padding:9px 16px}
+  .watch:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .ev-mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:190px 190px;gap:10px}
+  .ev-mosaic img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+  .ev-mosaic .a{grid-row:span 2}
+  .ev-mosaic .b{grid-row:span 2}
+  .films-t{margin:50px 0 22px}
+  /* ---------- method ---------- */
+  .method{background:var(--night-2);color:#fff;padding:110px 0;border-top:1px solid rgba(255,255,255,.08)}
+  .method .head p{color:#9aa2b6}
+  .method{padding:64px 0 !important}
+  .method .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px 56px;align-items:start}
+  .method .head{grid-row:span 2;flex-direction:column;align-items:start;margin:0;gap:14px}
+  .method .head h2{font-size:clamp(30px,3vw,42px)}
+  .method .head p{font-size:15px;line-height:1.5}
+  .method .timebar{margin:0;height:34px}
+  .method .steps{border-top:0}
+  .method .step{padding:6px 16px 0 0}
+  .method .step + .step{padding-left:16px}
+  .method .step h4{font-size:15px;margin:6px 0 6px}
+  .method .step p{font-size:13.5px;line-height:1.45}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;border-top:1px solid rgba(255,255,255,.14)}
+  .step{padding:30px 26px 10px 0;position:relative}
+  .step + .step{padding-left:26px;border-left:1px solid rgba(255,255,255,.14)}
+  .step .sp{font-family:var(--display);font-weight:800;font-size:14px;color:var(--accent)}
+  .step.build h4{color:var(--accent)}
+  .timebar{display:flex;gap:6px;margin:0 0 34px;height:44px}
+  .timebar div{border-radius:8px;display:flex;align-items:center;padding:0 16px;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+  .tb-prep{flex:1;background:rgba(255,255,255,.08);color:#c9cedb}
+  .tb-build{flex:0 0 auto;background:var(--accent);color:#fff}
+  @media (max-width:900px){.timebar div{padding:0 10px;font-size:11px}}
+  .step h4{font-family:var(--display);font-weight:800;font-size:19px;margin:14px 0 10px;text-transform:uppercase;letter-spacing:-.2px}
+  .step p{color:#aab1c4;font-size:15.5px}
+
+  /* ---------- close ---------- */
+  .close{padding:130px 0 60px;background:var(--paper);text-align:left;position:relative;overflow:hidden}
+  .close h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(44px,7.4vw,110px);line-height:.92;letter-spacing:-2px;max-width:13ch}
+  .close h2 em{font-style:normal;color:var(--accent)}
+  .contact{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;text-decoration:none;padding:15px 24px;border-radius:40px;border:2px solid var(--night);color:var(--night);transition:background .25s,color .25s}
+  .btn.primary{background:var(--night);color:#fff}
+  .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .close .badge{position:absolute;right:max(24px,calc((100% - 1180px)/2));top:110px;width:190px;height:190px}
+  footer{padding:30px 0 40px;font-size:13px;color:var(--ink-soft);background:var(--paper)}
+  footer .wrap{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+    .badge .ring{animation:none}
+    .stack figure{transform:rotate(var(--r))}
   }
-  :root[data-theme="dark"] {
-    --bg: #141311; --bg-2: #1c1a17; --ink: #f1ece3; --ink-2: #c9c2b5; --muted: #8f887c;
-    --line: #2e2b26; --accent: #e06a4b; --card: #1f1d19;
+
+  /* ---------- mobile ---------- */
+  @media (max-width:900px){
+    body{font-size:16px}
+    .index{display:none}
+    .hero{padding-top:96px}
+    .hero .wrap{grid-template-columns:1fr}
+    .stack{height:420px;margin-top:10px}
+    .glass{height:360px;margin-top:0}
+    .hero-badge{width:92px;height:92px;right:-6px;top:-34px}
+    .who{padding-right:92px}
+    .badge{width:112px;height:112px;top:-30px;right:0}
+    .head{flex-direction:column;align-items:start;margin-bottom:36px}
+    .work,.work:nth-of-type(even){grid-template-columns:1fr;gap:30px;padding:54px 0}
+    .work:nth-of-type(even) .info{order:0}
+    .label{grid-template-columns:1fr}
+    .thread{display:none}
+    .knot{position:static;display:inline-block;margin-right:6px}
+    .row.c4{grid-template-columns:repeat(2,1fr)}
+    .reel{grid-template-columns:1fr}
+    .event{grid-template-columns:1fr;gap:20px}
+    .ev-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px 120px}
+    .ev-mosaic .a{grid-column:span 2;grid-row:auto}
+    .ev-mosaic .b{grid-row:auto}
+    .ev-mosaic .d{grid-column:span 2}
+    .clip.big{grid-column:auto}
+    .steps{grid-template-columns:1fr}
+    .step,.step + .step{border-left:0;padding:22px 0 6px;border-top:1px solid rgba(255,255,255,.1)}
+    .step:first-child{border-top:0}
+    .skill{grid-template-columns:1fr;gap:2px}
+    .stack .badge{display:none}
+    .od-nums b{font-size:40px}
+    .od-nums div{grid-template-columns:90px 1fr}
+    .adopt,.more-grid{grid-template-columns:1fr}
+    .mini{grid-template-columns:1fr}
+    .mini .frame{grid-row:auto;margin-bottom:10px}
+    .odcard{padding:22px}
+    .close .badge{position:static;margin-bottom:30px;width:130px;height:130px}
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 17px; line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+  @media (max-width:900px){
+    .method .wrap{grid-template-columns:1fr}
+    .method .head{grid-row:auto}
+    .method .steps{grid-template-columns:1fr}
+    .method .step,.method .step + .step{padding:14px 0 4px;border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+    .method .step:first-child{border-top:0}
   }
-  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; margin: 0; }
-  h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); }
-  h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
-  h3 { font-size: 1.25rem; font-weight: 600; }
-  p { margin: 0; }
-  a { color: inherit; }
-  img, video { display: block; max-width: 100%; height: auto; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
-  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
-
-  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  nav .brand { font-family: Fraunces, serif; font-weight: 600; text-decoration: none; font-size: 1.05rem; }
-  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
-  nav ul a { text-decoration: none; color: var(--ink-2); }
-  nav ul a:hover { color: var(--accent); }
-  @media (max-width: 640px) { nav ul li:not(.keep) { display: none; } }
-
-  .hero { padding: 56px 0 40px; }
-  .hero .grid { display: grid; gap: 32px; align-items: center; }
-  @media (min-width: 860px) { .hero { padding: 88px 0 64px; } }
-  .eyebrow { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 18px; }
-  .hero h1 { max-width: 18ch; }
-  .hero p.lead { font-size: 1.15rem; color: var(--ink-2); max-width: 46ch; margin-top: 22px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 0.95rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
-  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .btn:hover { border-color: var(--accent); }
-
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
-  @media (min-width: 860px) { section { padding: 96px 0; } }
-  .sec-head { display: grid; gap: 14px; margin-bottom: 40px; max-width: 64ch; }
-  .sec-head p { color: var(--ink-2); font-size: 1.05rem; }
-  .num { font-family: Fraunces, serif; color: var(--muted); font-size: 0.95rem; }
-
-
-
-  .videos { display: grid; gap: 22px; }
-  @media (min-width: 720px) { .videos { grid-template-columns: repeat(3, 1fr); } }
-  .vcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
-  .vcard video { width: 100%; background: #000; aspect-ratio: 9/16; object-fit: contain; }
-  .vcard.wide video { aspect-ratio: 16/9; }
-  .feature { display: grid; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-  @media (min-width: 860px) { .feature { grid-template-columns: 1.5fr 1fr; align-items: center; } }
-  .feature video { width: 100%; aspect-ratio: 16/9; background: #000; }
-  .feature .body { padding: 22px 24px 26px; display: grid; gap: 8px; }
-  .feature .body h3 { font-size: 1.5rem; }
-  .feature .body p { color: var(--ink-2); }
-  .videos.long { margin-top: 0; }
-  .videos.long .vcard video { aspect-ratio: 16/9; }
-  .sub-head { margin: 48px 0 18px; display: grid; gap: 6px; }
-  .sub-head p { color: var(--ink-2); max-width: 60ch; }
-  .vcard .body { padding: 16px 18px 20px; display: grid; gap: 6px; }
-  .vcard .body p { color: var(--ink-2); font-size: 0.95rem; }
-  .tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
-
-  .caps { display: grid; gap: 16px; }
-  @media (min-width: 720px) { .caps { grid-template-columns: repeat(2, 1fr); } }
-  .cap { padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); display: grid; gap: 8px; align-content: start; }
-  .cap p { color: var(--ink-2); font-size: 0.98rem; }
-  .cap .fact { font-family: Fraunces, serif; font-size: 1.6rem; color: var(--accent); line-height: 1.1; }
-
-  .events { display: grid; gap: 56px; }
-  .event { display: grid; gap: 20px; }
-  @media (min-width: 860px) { .event { grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; } }
-  .event .text p { color: var(--ink-2); margin-top: 10px; }
-  .event .text ul { color: var(--ink-2); padding-left: 18px; margin: 12px 0 0; font-size: 0.95rem; }
-  .mosaic { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); }
-  .mosaic figure { margin: 0; cursor: zoom-in; border-radius: 10px; overflow: hidden; background: var(--bg-2); }
-  .mosaic img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .mosaic .span2 { grid-column: span 2; }
-  .mosaic .span3 { grid-column: span 3; }
-  .mosaic .span3 video { aspect-ratio: 16/9; object-fit: contain; background: #000; }
-  .mosaic .span2 img { aspect-ratio: 2/1; }
-  .mosaic .poster img { aspect-ratio: 3/5; }
-  .mosaic video { width: 100%; aspect-ratio: 1; object-fit: cover; }
-
-  .contact { background: var(--ink); color: var(--bg); }
-  .contact h2, .contact .num { color: inherit; }
-  .contact .sec-head p { color: color-mix(in srgb, var(--bg) 78%, transparent); }
-  .contact .btn { background: var(--bg); color: var(--ink); border-color: transparent; }
-  .contact .btn.ghost { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 40%, transparent); }
-  footer { padding: 24px 0; font-size: 0.8rem; color: var(--muted); }
-
-  .lb { position: fixed; inset: 0; background: rgba(10,9,8,.94); display: none; place-items: center; z-index: 50; padding: 24px; }
-  .lb.open { display: grid; }
-  .lb img { max-width: min(96vw, 1400px); max-height: 88vh; width: auto; height: auto; border-radius: 8px; margin: 0 auto; }
-  .lb button { position: absolute; top: 16px; right: 16px; background: none; border: 0; color: #fff; font-size: 2rem; cursor: pointer; line-height: 1; }
-  .lb figcaption { color: #cfc8bb; font-size: 0.9rem; text-align: center; margin-top: 12px; }
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="assets/glass-star.js"></script>
 </head>
 <body>
 
-<nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="ringpath" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/>
+    <symbol id="badge" viewBox="0 0 100 100">
+      <g class="ring">
+        <text font-family="Archivo, Avenir Next, sans-serif" font-size="9.6" font-weight="800" fill="#ff4a3d">
+          <textPath href="#ringpath" textLength="234" lengthAdjust="spacing">PEOPLE ✦ LEARNING ✦ AI ✦ STORIES ✦</textPath>
+        </text>
+      </g>
+      <circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="44" cy="47" r="2" fill="currentColor"/>
+      <circle cx="56" cy="47" r="2" fill="currentColor"/>
+      <path d="M43 54 Q50 60 57 54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Michal Nili Mor Haim</a>
-    <ul>
-      <li><a href="#events">Events</a></li>
-      <li><a href="#lessons">Lessons</a></li>
-      <li class="keep"><a href="#contact">Contact</a></li>
+    <a class="mark" href="#top">Michal Nili Mor Haim<span class="spark">✦</span></a>
+    <ul class="index">
+      <li><a href="#method">How I work</a></li>
+      <li><a href="#loop">LOOP</a></li>
+      <li><a href="#electricity">Electricity</a></li>
+      <li><a href="#connect">Connecting people</a></li>
+      <li><a href="#films">Events &amp; films</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
+    <a class="nav-cv" href="assets/Michal-Nili-Mor-Haim-CV.pdf" download>Download CV</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap grid">
+  <div class="wrap">
+    <svg class="badge hero-badge" style="color:#fff" aria-hidden="true"><use href="#badge"/></svg>
     <div>
-      <div class="eyebrow">Learning design · Events</div>
-      <h1>Designing how people learn, and the experiences they learn through.</h1>
-      <p class="lead">Seven years in learning and development, turning complex skills into structured learning.</p>
+      <p class="who"><b>Michal Nili Mor Haim</b><span class="spark">✦</span><span>Learning &amp; Organizational Development</span></p>
+      <h1><span class="l1">Finding the gap.</span><br><span class="l2">Building the connection.</span></h1>
+      <p class="lede">Learning and organizational development, <strong>10 years</strong> in large organizations. I work with the knowledge our engineers and experts already have, organize it, and <strong>use AI to turn it into practical learning</strong>.</p>
+      <div class="facts">
+        <div class="fact"><b>10</b><span>years in L&amp;D</span></div>
+        <div class="fact"><b>7</b><span>group companies</span></div>
+        <div class="fact"><b>~800</b><span>employees</span></div>
+      </div>
       <div class="cta">
-        <a class="btn primary" href="#events">See the events</a>
-        <a class="btn" href="assets/Michal-Nili-Mor-Haim-CV.pdf" target="_blank" rel="noopener">Download CV</a>
-        <a class="btn" href="https://www.linkedin.com/in/michal-mor-haim-8106b6214/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="hbtn primary" href="#works">See the work</a>
+        <a class="hbtn" href="assets/Michal-Nili-Mor-Haim-CV.pdf" download>Download CV</a>
+        <a class="hbtn" href="https://www.linkedin.com/in/michal-mor-haim-8106b6214/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
+    <div class="glass" id="glass" aria-hidden="true"></div>
   </div>
 </header>
 
-<section id="events">
+<main>
+<section class="method" id="method">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="num">01</span>
-      <h2>Two events, end to end</h2>
-      <p>Concept, brief to a design studio, speaker preparation, and the production.</p>
+    <div class="head rv">
+      <h2>How<br>I work</h2>
+      <p>I moved the effort from production to preparation. Most of my time goes into organizing what our experts know. Once the knowledge is ready, AI can build a course or a film in about a day, and the same base can serve the next format too.</p>
     </div>
-    <div class="events">
-      <div class="event">
-        <div class="text">
-          <span class="tag">2025 · TED-style storytelling event</span>
-          <h3>AshTED</h3>
-          <p>Employees on stage, one story each, TED style. I set the format, prepared the speakers, and briefed the prism identity that runs from invitation to stage to the cubes in the room.</p>
-          <ul>
-            <li>Format, speaker selection and content</li>
-            <li>Brief and iterations with the design studio</li>
-            <li>Stage, motion graphics and the night itself</li>
-          </ul>
+    <div class="timebar rv" aria-hidden="true">
+      <div class="tb-prep"><span>Preparing the knowledge</span></div>
+      <div class="tb-build"><span>Build</span></div>
+    </div>
+    <div class="steps rv">
+      <div class="step"><span class="sp">01</span><h4>Gather</h4><p>I start from our own experts: 2D plans, recordings, decks and site documents. They stay the source.</p></div>
+      <div class="step"><span class="sp">02</span><h4>Tag &amp; connect</h4><p>I label every piece and link what belongs together, so a plan, its explanation and its procedure sit side by side.</p></div>
+      <div class="step"><span class="sp">03</span><h4>Define the goal</h4><p>What the learner should be able to do at the end, and what counts as success.</p></div>
+      <div class="step"><span class="sp">04</span><h4>Break it down</h4><p>I put it into words: what matters, and to whom. A project manager and a foreman need different things.</p></div>
+      <div class="step build"><span class="sp">05</span><h4>Build with AI</h4><p>A course, a film or a simulation, built from knowledge that is already organized.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="works" id="works">
+  <svg class="thread" id="thread" preserveAspectRatio="none" aria-hidden="true"><path id="threadPath"/></svg>
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Selected<br>work</h2>
+      <p>Each project started from a real need in the field. Here is what it was, who took part, and what we built.</p>
+    </div>
+
+    <!-- 01 LOOP -->
+    <article class="work" id="loop">
+      <div class="info rv">
+        <div class="kicker"><span class="knot">✦</span>System adoption · <em>2026</em></div>
+        <h3>LOOP: launching a new dashboard for project managers</h3>
+        <dl>
+          <div class="label"><dt>The gap</dt><dd>Project managers started every morning across separate systems and passwords. A new dashboard brought it all into one screen, but a new tool only matters if people use it.</dd></div>
+          <div class="label bridge"><dt>The connection</dt><dd>I built the launch around the manager's real 07:30 moment, and planned it in waves across sites, closing with a CEO site tour.</dd></div>
+          <div class="label"><dt>What I built</dt><dd><ul class="built">
+            <li>Name, logo and visual language</li>
+            <li>A one-minute launch and training film with AI narration</li>
+            <li>Communication brief and a usage-focused rollout plan</li>
+            <li>Launch mailers, three flyer waves and a CEO tour flyer</li>
+            <li>All of it built from one content base</li>
+          </ul></dd></div>
+          <div class="label"><dt>Tools</dt><dd class="tools">Claude, Claude Code, Remotion, ElevenLabs</dd></div>
+        </dl>
+      </div>
+      <div class="media rv">
+        <div class="pair">
+          <div class="frame film"><video controls playsinline preload="none" poster="assets/new/loop-launch-poster.jpg" src="assets/new/loop-launch.mp4"></video><span class="cap">Launch film · 1:02</span></div>
+          <a class="frame flyer" href="assets/new/loop-flyer-1.jpg" target="_blank" rel="noopener"><img src="assets/new/loop-flyer-1.jpg" alt="LOOP launch mailer, wave 1" loading="lazy"></a>
+          <a class="frame flyer" href="assets/new/loop-flyer-2.jpg" target="_blank" rel="noopener"><img src="assets/new/loop-flyer-2.jpg" alt="LOOP launch mailer, wave 2" loading="lazy"></a>
         </div>
-        <div class="mosaic">
-          <figure class="span2" data-full="assets/img/ashted-welcome.webp" data-cap="AshTED key visual">
-            <img src="assets/img/ashted-welcome.webp" alt="AshTED welcome key visual with iridescent prism shapes" loading="lazy" width="1800" height="1012">
-          </figure>
-          <figure data-full="assets/img/ashted-branding-cubes.webp" data-cap="Branded cubes in the event space">
-            <img src="assets/img/ashted-branding-cubes.webp" alt="Stacked cubes printed with the AshTED identity" loading="lazy" width="1200" height="1600">
-          </figure>
-          <figure data-full="assets/img/ashted-live-01.webp" data-cap="A speaker on stage, with her speaker card on screen">
-            <img src="assets/img/ashted-live-01.webp" alt="Speaker on stage in front of the AshTED screen" loading="lazy" width="1200" height="1600">
-          </figure>
-          <figure data-full="assets/img/ashted-speakers-01.webp" data-cap="Speaker cards">
-            <img src="assets/img/ashted-speakers-01.webp" alt="Two AshTED speaker cards" loading="lazy" width="1800" height="1012">
-          </figure>
-          <figure data-full="assets/img/ashted-event-space.webp" data-cap="The room before doors opened">
-            <img src="assets/img/ashted-event-space.webp" alt="Event space with red lighting, branded cubes and the screen" loading="lazy" width="1200" height="1600">
-          </figure>
+        <p class="flow"><b>Launch mailers</b> in three waves, written from the same content as the film</p>
+      </div>
+    </article>
+
+    <!-- Electricity -->
+    <article class="work" id="electricity">
+      <div class="info rv">
+        <div class="kicker"><span class="knot">✦</span>One source, many formats · <em>2026</em></div>
+        <h3>The anatomy of electricity in a building: one knowledge base, many formats</h3>
+        <dl>
+          <div class="label"><dt>The gap</dt><dd>Project managers and site engineers needed a shared grasp of building electrical systems, with no internal course and no time to build one the usual way.</dd></div>
+          <div class="label bridge"><dt>The connection</dt><dd>I started from general knowledge already available in Claude, adapted it to our own process and terms, and turned it into a classroom day, a digital course and a tool for the field. Most of it came together in a single working conversation.</dd></div>
+          <div class="label"><dt>What I built</dt><dd><ul class="built">
+            <li>3D simulations that show electricity flowing through a building, from the grid to every floor</li>
+            <li>A training day built around them: invitation, opening and deck</li>
+            <li>Two QR team games with answer keys</li>
+            <li>The same content as a digital self-learning course</li>
+            <li>A step-by-step work tool for connecting a building to the power grid</li>
+          </ul></dd></div>
+          <div class="label"><dt>Tools</dt><dd class="tools">Claude, Claude Code, Remotion, PowerPoint</dd></div>
+        </dl>
+      </div>
+      <div class="media rv">
+        <div class="frame wide"><video data-auto muted loop playsinline preload="none" poster="assets/new/el-sim-supply.jpg" src="assets/new/el-sim-supply.mp4"></video><span class="cap">From the grid into the building</span></div>
+        <div class="row c4 sims">
+          <div class="frame wide"><video data-auto muted loop playsinline preload="none" poster="assets/new/el-sim-voltage.jpg" src="assets/new/el-sim-voltage.mp4"></video></div>
+          <div class="frame wide"><video data-auto muted loop playsinline preload="none" poster="assets/new/el-sim-shafts.jpg" src="assets/new/el-sim-shafts.mp4"></video></div>
+          <div class="frame wide"><video data-auto muted loop playsinline preload="none" poster="assets/new/el-sim-room.jpg" src="assets/new/el-sim-room.mp4"></video></div>
+          <div class="frame wide"><video data-auto muted loop playsinline preload="none" poster="assets/new/el-sim-lightning.jpg" src="assets/new/el-sim-lightning.mp4"></video></div>
+        </div>
+        <p class="flow"><b>Same simulations, four formats</b> <span>→</span> classroom deck <span>·</span> team games <span>·</span> digital course <span>·</span> work tool</p>
+        <div class="row c4 outputs">
+          <div class="frame wide"><img src="assets/new/el-deck.jpg" alt="Deck overview" loading="lazy"><span class="cap">Deck</span></div>
+          <div class="frame wide"><img src="assets/new/el-game1.jpg" alt="Team game" loading="lazy"><span class="cap">Games</span></div>
+          <div class="frame wide"><img src="assets/new/el-lomda.jpg" alt="Digital course" loading="lazy" style="object-position:top"><span class="cap">Course</span></div>
+          <div class="frame wide"><img src="assets/new/el-tool.jpg" alt="Grid connection work tool" loading="lazy" style="object-position:top"><span class="cap">Work tool</span></div>
         </div>
       </div>
+    </article>
 
-      <div class="event">
-        <div class="text">
-          <span class="tag">2025 · Site managers conference</span>
-          <h3>Climbing High</h3>
-          <p>The annual site managers conference, built as a learning day rather than a row of talks. A climbing theme runs through the invitation, posters and outdoor space.</p>
-          <ul>
-            <li>Program and session formats</li>
-            <li>Visual brief for print, screen and the outdoor walls</li>
-            <li>Opening film: a teaser for the 15-minute interview film with the site managers</li>
-            <li>Logistics for a full day with external speakers</li>
-          </ul>
+    <!-- OD -->
+    <article class="work" id="connect">
+      <div class="info rv">
+        <div class="kicker"><span class="knot">✦</span>Organizational development · <em>Ongoing</em></div>
+        <h3>Project managers as the experts</h3>
+        <dl>
+          <div class="label"><dt>The gap</dt><dd>Know-how lived inside each company and each project, with no existing material to build a shared program from.</dd></div>
+          <div class="label bridge"><dt>The connection</dt><dd>Instead of bringing knowledge in from outside, I put our own people in front: project managers became the subject-matter experts of a cross-sector program.</dd></div>
+          <div class="label"><dt>What I built</dt><dd><ul class="built">
+            <li>A cross-sector professional program, taught by our own project managers</li>
+            <li>Knowledge sharing between the group's 7 companies</li>
+            <li>A leadership program for 40 managers</li>
+            <li>Storytelling events of up to 200 people, with employees as the speakers</li>
+          </ul></dd></div>
+        </dl>
+      </div>
+      <div class="media rv">
+        <div class="odcard">
+          <div class="od-nums">
+            <div><b>7</b><span>companies in the group</span></div>
+            <div><b>40</b><span>managers in a leadership program</span></div>
+            <div><b>200</b><span>participants, at the largest storytelling event</span></div>
+          </div>
         </div>
-        <div class="mosaic">
-          <figure class="poster" data-full="assets/img/matpsim-keyvisual-02.webp" data-cap="Poster, illustrated version">
-            <img src="assets/img/matpsim-keyvisual-02.webp" alt="Climbing High poster with a white mountain on blue" loading="lazy" width="846" height="1400">
-          </figure>
-          <figure class="poster" data-full="assets/img/matpsim-keyvisual-01.webp" data-cap="Poster, photographic version">
-            <img src="assets/img/matpsim-keyvisual-01.webp" alt="Climbing High poster with residential towers" loading="lazy" width="846" height="1400">
-          </figure>
-          <figure class="poster" data-full="assets/img/matpsim-keyvisual-03.webp" data-cap="Poster, managers at their peak">
-            <img src="assets/img/matpsim-keyvisual-03.webp" alt="Climbing High poster with glass office towers" loading="lazy" width="846" height="1400">
-          </figure>
-          <figure class="span3">
-            <video controls preload="none" playsinline poster="assets/img/poster-matpsim-opener.webp" src="assets/video/matpsim-opener.mp4" aria-label="Conference opening film: teaser for the site managers interview film"></video>
-          </figure>
-          <figure class="span2" data-full="assets/img/matpsim-learning-session.webp" data-cap="A session in progress">
-            <img src="assets/img/matpsim-learning-session.webp" alt="Conference room full of site managers watching a presentation" loading="lazy" width="1600" height="1200">
-          </figure>
-          <figure>
-            <video muted loop playsinline autoplay preload="metadata" poster="assets/img/poster-matpsim-event.webp" src="assets/video/matpsim-event.mp4" aria-label="Outdoor event space with posters and seating"></video>
-          </figure>
+      </div>
+    </article>
+
+    <!-- AI in the team, short -->
+    <div class="note rv" id="ai-team">
+      <div class="meta">AI in the L&amp;D team · Ongoing</div>
+      <p>I started by showing the value on non-business examples, and became the first pilot Claude user in HR. Today I help colleagues get started and share skills, prompts and references.</p>
+    </div>
+
+    <!-- more builds -->
+    <div class="more rv" id="more">
+      <p class="more-t">More builds</p>
+      <div class="more-grid">
+        <div class="mini">
+          <div class="frame"><video data-auto muted loop playsinline preload="none" poster="assets/new/facade-3d.jpg" src="assets/new/facade-3d.mp4"></video></div>
+          <div class="meta">Classroom to digital · 2026</div>
+          <h4>A facades conference, turned into a course</h4>
+          <p>Expert talks, plans and recordings on curtain walls, organized and turned into a self-learning unit with 3D models, a 360° explorer and an exam.</p>
+        </div>
+        <div class="mini">
+          <div class="frame"><video data-auto muted loop playsinline preload="none" poster="assets/new/vplans-field.jpg" src="assets/new/vplans-field.mp4"></video></div>
+          <div class="meta">System onboarding · 2026</div>
+          <h4>One system, a different path for every role</h4>
+          <p>An onboarding course organized by project stage, with 14 short task videos, like this one: logging a defect from the field.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="lessons">
+<section class="films" id="films">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="num">02</span>
-      <h2>Lessons built for a construction site</h2>
-      <p>Video lessons for construction crews and site managers, in the format each topic needs.</p>
+    <div class="head rv">
+      <h2>Events<br>&amp; films</h2>
+      <p>Learning that happens in a room or on a screen. Formats chosen for each topic, and events where employees are the speakers.</p>
     </div>
-
-    <div class="feature">
-      <video controls preload="none" playsinline poster="assets/img/poster-content-construction-story.webp" src="assets/video/content-construction-story.mp4"></video>
-      <div class="body">
-        <span class="tag">Learning film · 1 min 53 s</span>
-        <h3>The site logistics manager, in two minutes</h3>
-        <p>A whole role in two minutes, told as a story rather than a checklist. Produced with an external crew.</p>
+    <div class="event rv">
+      <div class="ev-info">
+        <div class="meta">Storytelling event · 2025</div>
+        <h4>AshTED: employees on stage, one story each</h4>
+        <p>Employees as the speakers, each with one professional story. Format, speaker preparation and the brief to the design studio.</p>
+        <a class="watch" href="assets/video/ashted-motion.mp4" target="_blank" rel="noopener">▶ Watch the opener</a>
+      </div>
+      <div class="ev-mosaic">
+        <img class="a" src="assets/img/ashted-live-01.webp" alt="A speaker on the AshTED stage" loading="lazy">
+        <img class="b" src="assets/img/ashted-live-02.webp" alt="AshTED talk in front of the audience" loading="lazy">
+        <img class="c" src="assets/img/ashted-speakers-01.webp" alt="AshTED speaker posters" loading="lazy">
+        <img class="d" src="assets/new/ashted-space.jpg" alt="The AshTED event space" loading="lazy">
       </div>
     </div>
-
-    <div class="sub-head">
-      <h3>Longer formats</h3>
-      <p>Chapters, a guided tour, or a simulation.</p>
+    <div class="event rv">
+      <div class="ev-info">
+        <div class="meta">Site managers conference · 2025</div>
+        <h4>Climbing High: site managers conference</h4>
+        <p>A learning day for site managers, with its own visual identity and a designed venue.</p>
+        <a class="watch" href="assets/video/matpsim-opener.mp4" target="_blank" rel="noopener">▶ Watch the opener</a>
+      </div>
+      <div class="ev-mosaic">
+        <img class="a" src="assets/img/matpsim-learning-session.webp" alt="A learning session at the conference" loading="lazy">
+        <img class="b" src="assets/img/matpsim-keyvisual-02.webp" alt="Climbing High key visual" loading="lazy">
+        <img class="c" src="assets/img/poster-matpsim-event.webp" alt="Conference signage on site" loading="lazy">
+        <img class="d" src="assets/img/matpsim-event-environment.webp" alt="The conference venue" loading="lazy" style="object-position:center 60%">
+      </div>
     </div>
-    <div class="videos long">
-      <div class="vcard">
-        <video controls preload="none" playsinline poster="assets/img/poster-learning-wet-room.webp" src="assets/video/learning-wet-room.mp4"></video>
-        <div class="body">
-          <span class="tag">Training film · 4 min 45 s</span>
-          <h3>Waterproofing a wet room, step by step</h3>
-          <p>The full procedure in chapters, one on-screen rule per chapter.</p>
-        </div>
-      </div>
-      <div class="vcard">
-        <video controls preload="none" playsinline poster="assets/img/poster-system-residents-portal.webp" src="assets/video/system-residents-portal.mp4"></video>
-        <div class="body">
-          <span class="tag">System walkthrough · 2 min</span>
-          <h3>Walking buyers through the residents' portal</h3>
-          <p>A guided tour of the apartment buyers' portal: documents, status, plans.</p>
-        </div>
-      </div>
-      <div class="vcard">
-        <video controls preload="none" playsinline poster="assets/img/poster-simulation-construction.webp" src="assets/video/simulation-construction.mp4"></video>
-        <div class="body">
-          <span class="tag">Interactive simulation · 1 min 40 s</span>
-          <h3>An interactive construction simulation</h3>
-          <p>Build stages on a timeline, a 360° apartment walkthrough with hotspots, and a wall you can open up.</p>
-        </div>
-      </div>
+    <p class="more-t films-t">Learning films</p>
+    <div class="reel">
+      <a class="clip rv" href="assets/video/content-construction-story.mp4" target="_blank" rel="noopener">
+        <div class="frame"><img src="assets/img/poster-content-construction-story.webp" alt="Site logistics manager film" loading="lazy"><span class="play">▶</span></div>
+        <div class="meta">Learning film · 1:53</div>
+        <h4>A whole role in two minutes</h4>
+        <p>The site logistics manager, told as a story.</p>
+      </a>
+      <a class="clip rv" href="assets/video/learning-wet-room.mp4" target="_blank" rel="noopener">
+        <div class="frame"><img src="assets/img/poster-learning-wet-room.webp" alt="Waterproofing training film" loading="lazy"><span class="play">▶</span></div>
+        <div class="meta">Training film · 4:45</div>
+        <h4>Waterproofing a wet room</h4>
+        <p>The full procedure in chapters.</p>
+      </a>
+      <a class="clip rv" href="assets/video/simulation-construction.mp4" target="_blank" rel="noopener">
+        <div class="frame"><img src="assets/img/poster-simulation-construction.webp" alt="Interactive construction simulation" loading="lazy"><span class="play">▶</span></div>
+        <div class="meta">Interactive simulation · 1:40</div>
+        <h4>Building, stage by stage</h4>
+        <p>A timeline, a 360° walkthrough, a wall you can open.</p>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="contact" id="contact">
+
+<section class="close" id="contact">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="num">03</span>
-      <h2>Get in touch</h2>
-    </div>
-    <div class="cta">
-      <a class="btn" href="mailto:michal06020@gmail.com">michal06020@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/michal-mor-haim-8106b6214/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="assets/Michal-Nili-Mor-Haim-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+    <svg class="badge" style="color:var(--night)"><use href="#badge"/></svg>
+    <h2>Got a gap? <em>Let's talk.</em></h2>
+    <div class="contact">
+      <a class="btn primary" href="mailto:michal06020@gmail.com">michal06020@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/michal-mor-haim-8106b6214/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="assets/Michal-Nili-Mor-Haim-CV.pdf" download>Download CV</a>
     </div>
   </div>
 </section>
-
-<footer><div class="wrap">© <span id="y"></span> Michal Nili Mor Haim</div></footer>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
-  <button type="button" aria-label="Close">×</button>
-  <figure style="margin:0"><img alt=""><figcaption></figcaption></figure>
-</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Michal Nili Mor Haim</span><span>Built with Claude <span class="spark">✦</span></span></div></footer>
 
 <script>
-  document.getElementById('y').textContent = new Date().getFullYear();
-  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
-  document.querySelectorAll('figure[data-full]').forEach(f => {
-    f.addEventListener('click', () => {
-      lbImg.src = f.dataset.full; lbImg.alt = f.dataset.cap || ''; lbCap.textContent = f.dataset.cap || '';
-      lb.classList.add('open'); document.body.style.overflow = 'hidden';
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+
+  // reveal + autoplay in view
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('in');
+  }), {threshold: .15});
+  document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(()=>{}); }
+    else v.pause();
+  }), {threshold: .35});
+  document.querySelectorAll('video[data-auto]').forEach(v => vio.observe(v));
+
+  // hero depth: pointer + scroll
+  const stack = document.getElementById('stack');
+  if (!reduce && stack) {
+    addEventListener('pointermove', e => {
+      stack.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3));
+      stack.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
+    }, {passive: true});
+  }
+
+  // signature: the thread
+  const works = document.getElementById('works');
+  const svg = document.getElementById('thread');
+  const path = document.getElementById('threadPath');
+  const items = [...document.querySelectorAll('.work')];
+  const links = [...document.querySelectorAll('.index a')];
+  let len = 0;
+
+  function layout() {
+    const h = works.offsetHeight, top = works.getBoundingClientRect().top + scrollY;
+    svg.setAttribute('viewBox', `0 0 24 ${h}`);
+    svg.style.height = h + 'px';
+    let d = `M12 ${items[0].offsetTop + 16}`;
+    items.forEach((w, i) => {
+      const y = w.offsetTop + 16;
+      if (i) { const py = items[i-1].offsetTop + 16, mid = (py + y) / 2; d += ` C${i%2?22:2} ${mid} ${i%2?2:22} ${mid} 12 ${y}`; }
     });
-  });
-  const close = () => { lb.classList.remove('open'); lbImg.src = ''; document.body.style.overflow = ''; };
-  lb.addEventListener('click', e => { if (e.target !== lbImg) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    d += ` L12 ${h - 40}`;
+    path.setAttribute('d', d);
+    len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    tick();
+  }
+
+  function tick() {
+    const y = scrollY, vh = innerHeight;
+    nav.classList.toggle('solid', y > 40);
+    stack && !reduce && stack.style.setProperty('--sy', Math.min(1, y / vh).toFixed(3));
+
+    const r = works.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (vh * .6 - r.top) / r.height));
+    if (len) path.style.strokeDashoffset = reduce ? 0 : len * (1 - p);
+
+    let current = null;
+    items.forEach(w => {
+      const t = w.getBoundingClientRect().top;
+      const lit = t < vh * .6;
+      w.classList.toggle('lit', lit || reduce);
+      if (lit) current = w.id;
+    });
+    const sec = ['method','films','contact'].find(id => { const b = document.getElementById(id).getBoundingClientRect(); return b.top < vh*.5 && b.bottom > vh*.5; });
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (sec || current)));
+  }
+
+  addEventListener('scroll', tick, {passive: true});
+  addEventListener('resize', layout);
+  addEventListener('load', layout);
+  layout();
+})();
 </script>
 </body>
 </html>
