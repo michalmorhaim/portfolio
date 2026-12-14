@@ -152,6 +152,26 @@
   .term-t{margin-top:0}
   .more{padding:60px 0 70px;border-top:1px solid var(--line)}
   .more-t{color:var(--ink-soft);margin:0 0 22px}
+  .morebuilds{background:var(--paper)}
+  .kmap{display:grid;grid-template-columns:auto 22px auto 22px auto;justify-content:start;align-items:center;gap:8px;margin:18px 0 14px;font-size:13px}
+  .kmap b{font-family:var(--display);font-weight:800;font-size:13px;display:block;line-height:1.2}
+  .km-src,.km-base{border-radius:10px;padding:10px 14px}
+  .km-src{border:1.5px solid var(--line);background:#fff}
+  .km-src span{color:var(--ink-soft);font-size:12px}
+  .km-base{background:var(--night);color:#fff;position:relative}
+  .km-base::before{content:"✦";color:var(--accent);margin-right:6px}
+  .km-base b{display:inline}
+  .km-arrow{height:2px;background:var(--accent);position:relative}
+  .km-arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--accent);border-right:0}
+  .km-out{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .km-out li{background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:5px 9px;white-space:nowrap;font-weight:700;font-size:12.5px;text-align:center}
+  @media (max-width:900px){
+    .kmap{grid-template-columns:1fr;justify-items:start;gap:6px}
+    .km-arrow{width:2px;height:18px;margin-left:22px}
+    .km-arrow::after{right:auto;left:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--accent);border-bottom:0}
+    .km-out{width:100%}
+  }
+  .morebuilds .more{border-top:0;padding:56px 0 64px}
   .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
   .mini{display:grid;grid-template-columns:220px 1fr;gap:4px 20px;align-items:start}
   .mini .frame{grid-row:span 3;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0f1424;box-shadow:0 20px 40px -24px rgba(15,20,36,.45)}
@@ -343,9 +363,9 @@
   <div class="wrap">
     <a class="mark" href="#top">Michal Nili Mor Haim<span class="spark">✦</span></a>
     <ul class="index">
-      <li><a href="#method">How I work</a></li>
       <li><a href="#loop">LOOP</a></li>
       <li><a href="#electricity">Electricity</a></li>
+      <li><a href="#method">How I work</a></li>
       <li><a href="#films">Events &amp; films</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -360,13 +380,13 @@
   <div class="wrap">
     <svg class="badge hero-badge" style="color:#fff" aria-hidden="true"><use href="#badge"/></svg>
     <div>
-      <p class="who"><b>Michal Nili Mor Haim</b><span class="spark">✦</span><span>Learning &amp; Organizational Development</span></p>
+      <p class="who"><b>Michal Nili Mor Haim</b><span class="spark">✦</span><span>Learning · Knowledge · Organizational Innovation</span></p>
       <h1><span class="l1">Finding the gap.</span><br><span class="l2">Building the connection.</span></h1>
-      <p class="lede">Learning and organizational development, <strong>10 years</strong> in large organizations. I work with the knowledge our engineers and experts already have, organize it, and <strong>use AI to turn it into practical learning</strong>.</p>
+      <p class="lede">I turn complex knowledge and organizational challenges into <strong>practical solutions that connect people, technology and performance</strong>.</p>
       <div class="facts">
-        <div class="fact"><b>10</b><span>years in L&amp;D</span></div>
-        <div class="fact"><b>7</b><span>group companies</span></div>
-        <div class="fact"><b>~800</b><span>employees</span></div>
+        <div class="fact"><b>10</b><span>Years in L&amp;D</span></div>
+        <div class="fact"><b>7</b><span>Companies supported</span></div>
+        <div class="fact"><b>~800</b><span>Employees across the group</span></div>
       </div>
       <div class="cta">
         <a class="hbtn primary" href="#works">See the work</a>
@@ -379,27 +399,6 @@
 </header>
 
 <main>
-<section class="method" id="method">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>How I work</h2>
-    </div>
-    <div class="timebar rv" aria-hidden="true">
-      <div class="tb-prep"><span>Preparing the knowledge</span></div>
-      <div class="tb-build"><span>Build</span></div>
-      <div class="tb-check"><span>Check</span></div>
-    </div>
-    <div class="steps rv">
-      <div class="step"><span class="sp">01</span><h4>Start from the goal</h4><p>What should change in the field, and how we'll know.</p></div>
-      <div class="step"><span class="sp">02</span><h4>Gather with the expert</h4><p>Plans, diagrams, recordings. I guide what to bring.</p></div>
-      <div class="step"><span class="sp">03</span><h4>Tag &amp; connect</h4><p>One knowledge base, labelled and linked.</p></div>
-      <div class="step"><span class="sp">04</span><h4>Break it down</h4><p>What matters, and to whom.</p></div>
-      <div class="step"><span class="sp">05</span><h4>Choose the format</h4><p>Simulation, tool, film or classroom.</p></div>
-      <div class="step build"><span class="sp">06</span><h4>Build with AI</h4><p>Quick drafts. I keep the script.</p></div>
-      <div class="step check"><span class="sp">07</span><h4>Check with the expert</h4><p>Expert sign-off, then a small pilot.</p></div>
-    </div>
-  </div>
-</section>
 
 <section class="works" id="works">
   <svg class="thread" id="thread" preserveAspectRatio="none" aria-hidden="true"><path id="threadPath"/></svg>
@@ -416,7 +415,7 @@
         <h3>LOOP: launching a new dashboard</h3>
         <dl>
           <div class="label"><dt>The gap</dt><dd>Managers started each morning across separate systems. A new tool only matters if people use it.</dd></div>
-          <div class="label bridge"><dt>The connection</dt><dd>I built the launch around the manager's real 07:30 moment, in waves across sites.</dd></div>
+          <div class="label bridge"><dt>The connection</dt><dd>I designed the launch around the manager's real 07:30 moment, not around the system itself, and planned it in waves across sites.</dd></div>
           <div class="label"><dt>What I built</dt><dd><ul class="built">
             <li>Name, logo and visual language</li>
             <li>A one-minute launch film with AI narration</li>
@@ -459,7 +458,15 @@
           <div class="frame wide"><video data-auto muted loop playsinline preload="none" poster="assets/new/el-sim-room.jpg" src="assets/new/el-sim-room.mp4"></video></div>
           <div class="frame wide"><video data-auto muted loop playsinline preload="none" poster="assets/new/el-sim-lightning.jpg" src="assets/new/el-sim-lightning.mp4"></video></div>
         </div>
-        <p class="flow"><b>Same simulations, four formats</b> <span>→</span> classroom deck <span>·</span> team games <span>·</span> digital course <span>·</span> work tool</p>
+        <figure class="kmap" aria-label="From one expert source to four learning solutions">
+          <div class="km-src"><b>Expert knowledge</b><span>Drawings, diagrams, expertise</span></div>
+          <span class="km-arrow" aria-hidden="true"></span>
+          <div class="km-base"><b>One structured knowledge base</b></div>
+          <span class="km-arrow" aria-hidden="true"></span>
+          <ul class="km-out">
+            <li>Classroom day</li><li>Team games</li><li>Digital course</li><li>Work tool</li>
+          </ul>
+        </figure>
         <div class="row c4 outputs">
           <div class="frame wide"><img src="assets/new/el-deck.jpg" alt="Deck overview" loading="lazy"><span class="cap">Deck</span></div>
           <div class="frame wide"><img src="assets/new/el-game1.jpg" alt="Team game" loading="lazy"><span class="cap">Games</span></div>
@@ -469,7 +476,31 @@
       </div>
     </article>
 
-    <!-- more builds -->
+  </div>
+</section>
+<section class="method" id="method">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>How I work</h2>
+    </div>
+    <div class="timebar rv" aria-hidden="true">
+      <div class="tb-prep"><span>Preparing the knowledge</span></div>
+      <div class="tb-build"><span>Build</span></div>
+      <div class="tb-check"><span>Check</span></div>
+    </div>
+    <div class="steps rv">
+      <div class="step"><span class="sp">01</span><h4>Start from the goal</h4><p>What should change in the field, and how we'll know.</p></div>
+      <div class="step"><span class="sp">02</span><h4>Extract expert knowledge</h4><p>Plans, diagrams, recordings. I guide what to bring.</p></div>
+      <div class="step"><span class="sp">03</span><h4>Structure the knowledge</h4><p>One knowledge base, labelled and linked.</p></div>
+      <div class="step"><span class="sp">04</span><h4>Identify what matters</h4><p>What matters, and to whom.</p></div>
+      <div class="step"><span class="sp">05</span><h4>Design the solution</h4><p>Simulation, tool, film or classroom.</p></div>
+      <div class="step build"><span class="sp">06</span><h4>Develop with AI</h4><p>AI speeds up development. I lead the design and learning decisions.</p></div>
+      <div class="step check"><span class="sp">07</span><h4>Validate with experts</h4><p>The expert reviews and signs off.</p></div>
+    </div>
+  </div>
+</section>
+<section class="morebuilds">
+  <div class="wrap">
     <div class="more rv" id="more">
       <p class="more-t">More builds</p>
       <div class="more-grid">
@@ -500,7 +531,7 @@
       <div class="ev-info">
         <div class="meta">Storytelling event · 2025</div>
         <h4>AshTED: employees on stage, one story each</h4>
-        <p>Employees as speakers, one professional story each.</p>
+        <p>Employees as speakers, one professional story each: knowledge creators, not just knowledge consumers.</p>
         <a class="watch" href="assets/video/ashted-motion.mp4" target="_blank" rel="noopener">▶ Watch the opener</a>
       </div>
       <div class="ev-mosaic">
@@ -548,7 +579,6 @@
   </div>
 </section>
 
-
 <section class="close" id="contact">
   <div class="wrap">
     <svg class="badge" style="color:var(--night)"><use href="#badge"/></svg>
@@ -561,7 +591,7 @@
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>© 2026 Michal Nili Mor Haim</span><span>Built with Claude <span class="spark">✦</span></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Michal Nili Mor Haim</span><span>Designed &amp; built by Michal Nili Mor Haim, with AI <span class="spark">✦</span></span></div></footer>
 
 <script>
 (() => {
