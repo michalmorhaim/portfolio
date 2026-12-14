@@ -196,12 +196,12 @@
   /* ---------- method ---------- */
   .method{background:var(--night-2);color:#fff;padding:110px 0;border-top:1px solid rgba(255,255,255,.08)}
   .method .head p{color:#9aa2b6}
-  .method{padding:64px 0 !important}
-  .method .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+  .method{padding:40px 0 !important}
+  .method .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
   .method .head{flex-direction:row;align-items:end;margin:0;gap:14px}
-  .method .head h2{font-size:clamp(30px,3vw,42px)}
+  .method .head h2{font-size:clamp(24px,2.2vw,30px)}
   .method .head p{font-size:15px;line-height:1.5}
-  .method .timebar{margin:0;height:34px}
+  .method .timebar{margin:0;height:26px}
   .method .steps{border-top:0}
   .method .step{padding:6px 16px 0 0}
   .method .step + .step{padding-left:16px}
@@ -296,8 +296,12 @@
     .method .wrap{grid-template-columns:1fr}
     .method .timebar{display:none}
     .method .head{grid-row:auto}
-    .method .steps{grid-template-columns:1fr}
-    .method .step,.method .step + .step{padding:14px 0 4px;border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+    .method .steps{grid-template-columns:1fr 1fr;gap:0 18px}
+    .method .step,.method .step + .step{padding:10px 0 2px;border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+    .method .step:nth-child(2){border-top:0}
+    .method .step h4{font-size:13.5px;margin:2px 0 3px}
+    .method .step p{font-size:12.5px}
+    .method .step .sp{font-size:12px}
     .method .step:first-child{border-top:0}
   }
 </style>
@@ -371,13 +375,13 @@
       <div class="tb-check"><span>Check</span></div>
     </div>
     <div class="steps rv">
-      <div class="step"><span class="sp">01</span><h4>Start from the goal</h4><p>What people should do differently in the field, and how we will know.</p></div>
-      <div class="step"><span class="sp">02</span><h4>Gather with the expert</h4><p>Plans, diagrams, recordings and decks. I guide the expert on what to bring, and ask what new people get wrong.</p></div>
-      <div class="step"><span class="sp">03</span><h4>Tag &amp; connect</h4><p>One knowledge base: every piece labelled and linked, in our own terms, marked as checked or not yet.</p></div>
-      <div class="step"><span class="sp">04</span><h4>Break it down</h4><p>What matters, and to whom. A project manager and a foreman need different things.</p></div>
-      <div class="step"><span class="sp">05</span><h4>Choose the format</h4><p>A simulation for what can't be seen, a tool for a procedure, a film for the story, a classroom for judgment.</p></div>
-      <div class="step build"><span class="sp">06</span><h4>Build with AI</h4><p>Quick drafts and versions. I keep the script and decide what goes in.</p></div>
-      <div class="step check"><span class="sp">07</span><h4>Check with the expert</h4><p>The expert reviews and signs off, then a small pilot with real employees.</p></div>
+      <div class="step"><span class="sp">01</span><h4>Start from the goal</h4><p>What should change in the field, and how we'll know.</p></div>
+      <div class="step"><span class="sp">02</span><h4>Gather with the expert</h4><p>Plans, diagrams, recordings. I guide what to bring.</p></div>
+      <div class="step"><span class="sp">03</span><h4>Tag &amp; connect</h4><p>One knowledge base, labelled and linked.</p></div>
+      <div class="step"><span class="sp">04</span><h4>Break it down</h4><p>What matters, and to whom.</p></div>
+      <div class="step"><span class="sp">05</span><h4>Choose the format</h4><p>Simulation, tool, film or classroom.</p></div>
+      <div class="step build"><span class="sp">06</span><h4>Build with AI</h4><p>Quick drafts. I keep the script.</p></div>
+      <div class="step check"><span class="sp">07</span><h4>Check with the expert</h4><p>Expert sign-off, then a small pilot.</p></div>
     </div>
   </div>
 </section>
