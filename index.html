@@ -336,6 +336,7 @@
     .method .step .sp{font-size:12px}
     .method .step:first-child{border-top:0}
   }
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="assets/glass-star.js"></script>
@@ -363,6 +364,7 @@
   <div class="wrap">
     <a class="mark" href="#top">Michal Nili Mor Haim<span class="spark">✦</span></a>
     <ul class="index">
+      <li><a href="#academy">Academy</a></li>
       <li><a href="#loop">LOOP</a></li>
       <li><a href="#electricity">Electricity</a></li>
       <li><a href="#method">How I work</a></li>
@@ -407,6 +409,29 @@
       <h2>Selected<br>work</h2>
       <p>Each project started from a real need in the field.</p>
     </div>
+
+    <!-- Academy -->
+    <article class="work" id="academy">
+      <div class="info rv">
+        <div class="kicker"><span class="knot">✦</span>Program from zero · <em>2026–27</em></div>
+        <h3>Engineering Academy</h3>
+        <dl>
+          <div class="label"><dt>The gap</dt><dd>New site engineers arrive without field knowledge. It isn't written anywhere: no material, no subject-matter experts. Starting from zero.</dd></div>
+          <div class="label bridge"><dt>The connection</dt><dd>I turned the company's managers into extensions that run the knowledge collection for me, and made management part of the design. One dashboard in Claude: each goal I enter drives the timeline and, through learning methodologies, how the topic is taught.</dd></div>
+          <div class="label"><dt>What I built</dt><dd><ul class="built">
+            <li>A dashboard for status, collection guidelines, course structure and role definitions</li>
+            <li>A prompt for the detailed design of each learning unit, attached to the collected data and developed with AI tools</li>
+            <li>A base level for all 16 topics, full courses only where needed</li>
+            <li>Goals measured with data the company already tracks</li>
+          </ul></dd></div>
+          <div class="label"><dt>Tools</dt><dd class="tools">Claude, Claude Code</dd></div>
+        </dl>
+      </div>
+      <div class="media rv">
+        <div class="frame" style="aspect-ratio:4/3"><video controls playsinline preload="none" poster="assets/new/academy-tool-poster.jpg" src="assets/new/academy-tool.mp4"></video><span class="cap">The real tool · 1:17</span></div>
+        <p class="flow"><b>Screen recording of the dashboard I built in Claude.</b> Names are blurred.</p>
+      </div>
+    </article>
 
     <!-- 01 LOOP -->
     <article class="work" id="loop">
@@ -669,6 +694,7 @@
   addEventListener('load', layout);
   layout();
 })();
+
 </script>
 </body>
 </html>
