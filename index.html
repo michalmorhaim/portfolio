@@ -70,7 +70,6 @@
   .glass{position:relative;height:min(600px,72vh)}
   .glass canvas{position:absolute;inset:-8% -12%;width:124%!important;height:116%!important;opacity:0;transition:opacity 1.2s ease;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
   .glass.ready canvas{opacity:1}
-  .hero-badge{right:-10px;top:-30px;z-index:3;width:150px;height:150px}
   .who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:22px;font-size:14px;letter-spacing:.6px;text-transform:uppercase}
   .who b{font-family:var(--display);font-weight:900;color:#fff;font-size:15px}
   .who span:last-child{color:var(--accent);font-weight:700}
@@ -78,9 +77,6 @@
   .hbtn{font-weight:700;font-size:15px;text-decoration:none;color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:40px;padding:12px 20px;transition:background .25s,border-color .25s,color .25s}
   .hbtn.primary{background:#fff;color:var(--night);border-color:#fff}
   .hbtn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-  .badge{position:absolute;width:150px;height:150px;right:-10px;top:-46px;z-index:3}
-  .badge .ring{animation:spin 22s linear infinite;transform-origin:50% 50%}
-  @keyframes spin{to{transform:rotate(360deg)}}
 
   /* ---------- section heads ---------- */
   .head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:56px}
@@ -256,7 +252,6 @@
   .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;text-decoration:none;padding:15px 24px;border-radius:40px;border:2px solid var(--night);color:var(--night);transition:background .25s,color .25s}
   .btn.primary{background:var(--night);color:#fff}
   .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-  .close .badge{position:absolute;right:max(24px,calc((100% - 1180px)/2));top:110px;width:190px;height:190px}
   footer{padding:30px 0 40px;font-size:13px;color:var(--ink-soft);background:var(--paper)}
   footer .wrap{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px}
 
@@ -267,7 +262,6 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .rv{opacity:1;transform:none;transition:none}
-    .badge .ring{animation:none}
     .stack figure{transform:rotate(var(--r))}
   }
 
@@ -281,7 +275,6 @@
     .hero{padding:74px 0 56px;min-height:0;align-items:start}
     .hero .wrap{gap:0}
     .glass{height:300px;margin:0 -20px 6px;order:-1}
-    .hero-badge{width:88px;height:88px;right:4px;top:8px}
     .hero .lede{font-size:17px;margin-top:20px}
     .pair{grid-template-columns:1fr 1fr;gap:10px}
     .pair .film{grid-column:span 2}
@@ -296,7 +289,6 @@
     .cta{flex-wrap:nowrap}
     .hbtn{padding:11px 12px;font-size:13px;white-space:nowrap}
     .facts{margin-top:28px}
-    .badge{width:112px;height:112px;top:-30px;right:0}
     .head{flex-direction:column;align-items:start;margin-bottom:36px}
     .work,.work:nth-of-type(even){grid-template-columns:1fr;gap:30px;padding:54px 0}
     .work:nth-of-type(even) .info{order:0}
@@ -315,14 +307,12 @@
     .step,.step + .step{border-left:0;padding:22px 0 6px;border-top:1px solid rgba(255,255,255,.1)}
     .step:first-child{border-top:0}
     .skill{grid-template-columns:1fr;gap:2px}
-    .stack .badge{display:none}
     .od-nums b{font-size:40px}
     .od-nums div{grid-template-columns:90px 1fr}
     .adopt,.more-grid{grid-template-columns:1fr}
     .mini{grid-template-columns:1fr}
     .mini .frame{grid-row:auto;margin-bottom:10px}
     .odcard{padding:22px}
-    .close .badge{position:static;margin-bottom:30px;width:130px;height:130px}
   }
   @media (max-width:900px){
     .method .wrap{grid-template-columns:1fr}
@@ -342,23 +332,6 @@
 <script type="module" src="assets/glass-star.js"></script>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <path id="ringpath" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/>
-    <symbol id="badge" viewBox="0 0 100 100">
-      <g class="ring">
-        <text font-family="Archivo, Avenir Next, sans-serif" font-size="9.6" font-weight="800" fill="#ff4a3d">
-          <textPath href="#ringpath" textLength="234" lengthAdjust="spacing">PEOPLE ✦ LEARNING ✦ AI ✦ STORIES ✦</textPath>
-        </text>
-      </g>
-      <circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="44" cy="47" r="2" fill="currentColor"/>
-      <circle cx="56" cy="47" r="2" fill="currentColor"/>
-      <path d="M43 54 Q50 60 57 54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </symbol>
-  </defs>
-</svg>
 
 <nav class="nav" id="nav">
   <div class="wrap">
@@ -380,7 +353,6 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <svg class="badge hero-badge" style="color:#fff" aria-hidden="true"><use href="#badge"/></svg>
     <div>
       <p class="who"><b>Michal Nili Mor Haim</b><span class="spark">✦</span><span>Learning · Knowledge · Organizational Development</span></p>
       <h1><span class="l1">Finding the gap.</span><br><span class="l2">Building the connection.</span></h1>
@@ -606,7 +578,6 @@
 
 <section class="close" id="contact">
   <div class="wrap">
-    <svg class="badge" style="color:var(--night)"><use href="#badge"/></svg>
     <h2>Got a gap? <em>Let's talk.</em></h2>
     <div class="contact">
       <a class="btn primary" href="mailto:michal06020@gmail.com">michal06020@gmail.com</a>
